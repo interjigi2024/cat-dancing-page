@@ -1,0 +1,102 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ===== 시작/정지 버튼 ===== */
+.btn-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  will-change: transform;
+  letter-spacing: 0.03em;
+}
+
+.btn-toggle.playing {
+  background: linear-gradient(135deg, #ff6b9d, #c44dff);
+  color: white;
+  box-shadow: 0 4px 20px rgba(196, 77, 255, 0.4);
+}
+
+.btn-toggle.paused {
+  background: linear-gradient(135deg, #6bcaff, #4facfe);
+  color: white;
+  box-shadow: 0 4px 20px rgba(107, 202, 255, 0.4);
+}
+
+.btn-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 30px rgba(196, 77, 255, 0.5);
+}
+
+.btn-toggle:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+/* ===== 속도 버튼 그룹 ===== */
+.speed-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-speed {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-speed:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+}
+
+.btn-speed.active {
+  background: linear-gradient(135deg, #ffd93d, #ff9f43);
+  color: #1a1a2e;
+  border-color: transparent;
+  box-shadow: 0 2px 12px rgba(255, 159, 67, 0.4);
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 480px) {
+  .btn-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .speed-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-speed {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* ===== 키보드 포커스 접근성 ===== */
+.btn-toggle:focus-visible,
+.btn-speed:focus-visible {
+  outline: 3px solid #6bcaff;
+  outline-offset: 3px;
+}
